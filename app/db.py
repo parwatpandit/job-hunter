@@ -58,7 +58,20 @@ class Application(Base):
 
     job: Mapped[Job] = relationship(back_populates="application")
 
+class Company(Base):
+    __tablename__ = "companies"
 
+    id: Mapped[int] = mapped_column(primary_key=True)
+    number: Mapped[str] = mapped_column(String(20), unique=True)
+    name: Mapped[str] = mapped_column(String(300))
+    town: Mapped[str | None] = mapped_column(String(100))
+    sic: Mapped[str | None] = mapped_column(String(20))
+    size: Mapped[str | None] = mapped_column(String(20))
+    ats: Mapped[str | None] = mapped_column(String(30))
+    ats_slug: Mapped[str | None] = mapped_column(String(200))
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime)
+    added_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    
 def init_db():
     Base.metadata.create_all(engine)
 
@@ -66,4 +79,3 @@ def init_db():
 if __name__ == "__main__":
     init_db()
     print("database ready")
-    
